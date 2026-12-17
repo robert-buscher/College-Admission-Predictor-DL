@@ -1,0 +1,15 @@
+{
+  "rows": 500000,
+  "columns": 54,
+  "schools": 18,
+  "reference_fall": 2023,
+  "sat_act_correlation_when_both_submitted": 0.8617900434648479,
+  "gpa_sat_correlation": 0.8804486292283539,
+  "test_submission_counts": {
+    "SAT only": 175359,
+    "Test optional": 174733,
+    "ACT only": 100042,
+    "SAT and ACT": 49866
+  },
+  "verified": "All 500000 saved records checked for unique sequential IDs, valid ranges, optional-score blanks, residency flags, binary targets, required-testing eligibility, and rate calibration."
+}
