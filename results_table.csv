@@ -1,0 +1,5 @@
+Model,Accuracy,Precision,Recall,Recall (rejected),ROC-AUC,Train time (s)
+Logistic Regression,0.866,0.873,0.865,0.867,0.945,0.672
+Gradient Boosting,0.882,0.889,0.881,0.883,0.956,4.811
+MLP,0.882,0.89,0.878,0.886,0.956,8.021
+FT-Transformer,0.882,0.898,0.869,0.896,0.957,175.85

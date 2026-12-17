@@ -1,0 +1,5 @@
+Model,Accuracy,Precision,Recall,Recall (rejected),ROC-AUC,Train time (s)
+FT-Transformer (full),0.882,0.898,0.869,0.896,0.957,175.85
+"FT, no class weighting",0.882,0.882,0.89,0.874,0.957,285.726
+"FT, no school feature",0.722,0.724,0.74,0.702,0.8,323.843
+No attention (MLP),0.882,0.89,0.878,0.886,0.956,8.021
