@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Big Ten Admission Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"></head>
+<body>
+<header class="topbar">Big Ten Admission Prediction</header>
+<main>
+    <h1>Big Ten Admission Prediction</h1>
+    <p>Enter the applicant information below.</p>
+    <p class="note">Classroom demonstration trained on synthetic data. This is not an actual admission decision.</p>
+    <p>
+        <a class="button secondary" href="{{ url_for('home', example='strong') }}">Example: strong student</a>
+        <a class="button secondary" href="{{ url_for('home', example='average') }}">Example: average student</a>
+        <a class="button secondary" href="{{ url_for('home') }}">Clear</a>
+    </p>
+
+    {% if error %}
+    <p class="error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form action="{{ url_for('home') }}" method="post">
+        <fieldset>
+            <legend>Personal information</legend>
+            <div class="fields">
+                <div>
+                    <label for="state">Home state</label>
+                    <select id="state" name="state" required>
+                        <option value="">Choose state</option>
+                        {% for s in choices['state'] %}
+                        <option value="{{ s }}" {% if values.get('state') == s %}selected{% endif %}>{{ s }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender" required>
+                        <option value="">Choose gender</option>
+                        {% for g in choices['gender'] %}
+                        <option value="{{ g }}" {% if values.get('gender') == g %}selected{% endif %}>{{ g }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label for="annual_household_income_usd">Household income ($ per year)</label>
+                    <input id="annual_household_income_usd" name="annual_household_income_usd" type="number" min="0" max="10000000" step="any"
+                           value="{{ values.get('annual_household_income_usd', '') }}" required>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Academics</legend>
+            <div class="fields">
+                <div>
+                    <label for="gpa_unweighted">Unweighted GPA (0–4)</label>
+                    <input id="gpa_unweighted" name="gpa_unweighted" type="number" min="0" max="4" step="0.01"
+                           value="{{ values.get('gpa_unweighted', '') }}" required>
+                </div>
+                <div>
+                    <label for="ap_courses">AP courses</label>
+                    <input id="ap_courses" name="ap_courses" type="number" min="0" max="15" step="1"
+                           value="{{ values.get('ap_courses', '') }}" required>
+                </div>
+                <div>
+                    <label for="sat_score">SAT score (leave blank if not submitted)</label>
+                    <input id="sat_score" name="sat_score" type="number" min="400" max="1600" step="10"
+                           value="{{ values.get('sat_score', '') }}">
+                </div>
+                <div>
+                    <label for="act_score">ACT score (leave blank if not submitted)</label>
+                    <input id="act_score" name="act_score" type="number" min="1" max="36" step="1"
+                           value="{{ values.get('act_score', '') }}">
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Activities</legend>
+            <div class="fields">
+                <div>
+                    <label for="extracurriculars">Extracurricular activities</label>
+                    <input id="extracurriculars" name="extracurriculars" type="number" min="0" max="15" step="1"
+                           value="{{ values.get('extracurriculars', '') }}" required>
+                </div>
+                <div>
+                    <label for="leadership_activities">Leadership activities</label>
+                    <input id="leadership_activities" name="leadership_activities" type="number" min="0" max="8" step="1"
+                           value="{{ values.get('leadership_activities', '') }}" required>
+                </div>
+                <div>
+                    <label for="volunteer_hours">Volunteer hours</label>
+                    <input id="volunteer_hours" name="volunteer_hours" type="number" min="0" max="1200" step="1"
+                           value="{{ values.get('volunteer_hours', '') }}" required>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Application scores (1–10)</legend>
+            <div class="fields">
+                <div>
+                    <label for="essay_score">Essay score</label>
+                    <input id="essay_score" name="essay_score" type="number" min="1" max="10" step="0.1"
+                           value="{{ values.get('essay_score', '') }}" required>
+                </div>
+                <div>
+                    <label for="recommendation_score">Recommendation score</label>
+                    <input id="recommendation_score" name="recommendation_score" type="number" min="1" max="10" step="0.1"
+                           value="{{ values.get('recommendation_score', '') }}" required>
+                </div>
+                <div>
+                    <label for="interview_score">Interview score</label>
+                    <input id="interview_score" name="interview_score" type="number" min="1" max="10" step="0.1"
+                           value="{{ values.get('interview_score', '') }}" required>
+                </div>
+            </div>
+        </fieldset>
+
+        <button type="submit">Get prediction</button>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"></head>
+<body>
+<header class="topbar">Big Ten Admission Prediction</header>
+<main>
+    <h1>Prediction Result</h1>
+    <p class="summary">{{ summary }}</p>
+
+    {% for g in groups %}
+    {% set rows = results | selectattr('group', 'equalto', g) | list %}
+    {% if rows %}
+    <h2 class="group {{ g | lower }}">{{ g }} ({{ rows | length }})</h2>
+    <table>
+        {% for r in rows %}
+        <tr>
+            <td class="school">
+                {{ r.school }}
+                {% if r.in_state %}<span class="tag">In-state</span>{% endif %}
+            </td>
+            <td class="bar-cell">
+                <meter min="0" max="1" low="0.3" high="0.7" optimum="1" value="{{ r.probability }}"></meter>
+            </td>
+            <td class="percent">{{ "%.1f"|format(r.probability * 100) }}%</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+    {% endfor %}
+
+    <p class="note">Likely = 70% or higher, Toss-up = 30–70%, Reach = under 30%.
+        This classroom model is trained on synthetic data and does not guarantee an admission outcome.</p>
+    <a class="button" href="{{ url_for('home') }}">Enter another applicant</a>
+</main>
+</body>
+</html>
